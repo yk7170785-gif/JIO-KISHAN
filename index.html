@@ -225,9 +225,16 @@ function changeTab(type) {
     type==="phone" ? "Enter demo phone number" :
     "Enter demo email";
 }
+  function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
 
-function login() {
-  alert("This is a demo login page. Real account authentication is not connected.");
+  if (username.trim() === "" || password.trim() === "") {
+    alert("Please enter your details");
+    return;
+  }
+
+  window.location.href = "home.html";
 }
 
 function register() {
