@@ -7,117 +7,227 @@
 <title>JIO KISHAN</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f6fc;font-family:Arial;color:#292d3a}
-header{background:linear-gradient(110deg,#fa555e,#ff9990);color:white;padding:22px;text-align:center;font-size:25px;font-weight:bold}
-.wallet{background:white;margin:18px;padding:23px;border-radius:22px;text-align:center}
-.balance{font-size:30px;font-weight:bold}
-.small{color:#888;margin:8px}
-.periods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px}
-.period{background:white;border:0;padding:15px 3px;border-radius:12px;color:#777}
-.period.active{background:#fa646d;color:white}
-.game{background:linear-gradient(110deg,#fa555e,#ff9990);margin:18px;padding:20px;border-radius:17px;color:white;text-align:center}
-.timer{font-size:34px;font-weight:bold;margin:12px}
-.panel{background:white;margin:18px;padding:16px;border-radius:17px}
-h3{font-size:18px}
-.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.colors button{border:0;padding:15px 3px;color:white;border-radius:10px;font-size:16px}
-.green{background:#19ad68}
-.violet{background:#b65be5}
-.red{background:#f0525e}
-.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.num{border:0;border-radius:50%;aspect-ratio:1;background:#e8f8ee;color:#15985c;font-size:24px;font-weight:bold}
-.num:nth-child(even){background:#ffe5e8;color:#e64e5c}
-.num.selected{outline:3px solid #333}
-.sizes{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
-.sizes button{padding:17px;border:0;color:white;font-size:18px}
-.big{background:#f5b15b;border-radius:30px 0 0 30px}
-.sml{background:#69a8e9;border-radius:0 30px 30px 0}
-.history{background:white;margin:18px;padding:15px;border-radius:15px}
-.row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee;font-size:13px}
-nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:18px}
-nav span{font-size:14px}
-body{padding-bottom:70px}
-button{cursor:pointer}
+body{
+ margin:0;background:#f5f5fc;
+ font-family:Arial,sans-serif;color:#303344;
+ padding-bottom:75px
+}
+header{
+ background:linear-gradient(120deg,#fa505d,#ff9990);
+ color:white;padding:18px 16px;
+ display:flex;justify-content:space-between;
+ align-items:center
+}
+.logo{font-size:23px;font-weight:900}
+.header-icons{font-size:22px}
+.wallet{
+ margin:17px;background:white;border-radius:23px;
+ padding:22px;text-align:center;
+ box-shadow:0 5px 18px #00000009
+}
+.balance{font-size:31px;font-weight:bold}
+.wallet small{color:#888}
+.wallet-actions{display:flex;gap:12px;margin-top:20px}
+.wallet-actions button{
+ flex:1;border:0;border-radius:30px;padding:14px;
+ color:white;font-size:15px;font-weight:bold
+}
+.points{background:#fa5965}
+.history-btn{background:#18ad69}
+.periods{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:8px;margin:17px
+}
+.period{
+ background:white;border:0;border-radius:14px;
+ padding:15px 2px;color:#777;font-weight:bold
+}
+.period.active{
+ background:linear-gradient(130deg,#fa5965,#ff9990);
+ color:white
+}
+.game{
+ margin:17px;background:linear-gradient(120deg,#f95360,#ff9990);
+ padding:20px;border-radius:20px;color:white;
+ text-align:center
+}
+.timer{font-size:38px;font-weight:900;margin:12px}
+.periodid{font-size:14px}
+.panel{
+ margin:17px;background:white;padding:20px;
+ border-radius:22px;
+ box-shadow:0 4px 15px #00000008
+}
+h3{margin:7px 0 17px;font-size:19px}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.color{
+ border:0;border-radius:12px;padding:16px 2px;
+ color:white;font-weight:bold;font-size:15px
+}
+.green{background:#16ad69}
+.violet{background:#b65ce8}
+.red{background:#f05260}
+.numbers{
+ display:grid;grid-template-columns:repeat(5,1fr);
+ gap:13px;margin-top:15px
+}
+.ball{
+ border:4px solid white;border-radius:50%;
+ aspect-ratio:1;font-size:25px;font-weight:900;
+ box-shadow:0 3px 8px #0002;
+}
+.ball:nth-child(odd){
+ background:linear-gradient(145deg,#ffabb1,#f34b60);
+ color:white
+}
+.ball:nth-child(even){
+ background:linear-gradient(145deg,#8de7bd,#16a86a);
+ color:white
+}
+.ball.selected,.color.selected,.size.selected{
+ outline:3px solid #333;outline-offset:2px
+}
+.sizes{display:flex;margin-top:22px}
+.size{
+ flex:1;border:0;padding:17px;
+ font-size:19px;color:white;font-weight:bold
+}
+.big{background:#f7b052;border-radius:35px 0 0 35px}
+.small{background:#69a7e7;border-radius:0 35px 35px 0}
+.selection{
+ background:#fff4f4;border-radius:12px;
+ padding:14px;margin-top:20px;font-size:14px
+}
+.tabs{display:flex;gap:8px;margin:17px}
+.tab{
+ flex:1;padding:14px 3px;border:0;
+ border-radius:12px;background:white;color:#777;
+ font-size:13px
+}
+.tab.active{background:#fa626c;color:white}
+.history{
+ background:white;margin:17px;padding:16px;
+ border-radius:18px
+}
+.history-head,.record{
+ display:grid;grid-template-columns:1.3fr .6fr 1fr .7fr;
+ align-items:center;text-align:center;gap:3px;
+ padding:14px 3px;font-size:12px
+}
+.history-head{
+ background:#fa626c;color:white;
+ border-radius:9px;font-weight:bold
+}
+.record{border-bottom:1px solid #eee}
+.result-number{font-size:23px;font-weight:bold;color:#16a86a}
+footer{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:white;display:flex;
+ justify-content:space-around;padding:17px 5px;
+ box-shadow:0 -3px 12px #0000000a
+}
+footer button{
+ background:none;border:0;color:#555;font-size:14px
+}
+.note{text-align:center;color:#999;font-size:11px}
 </style>
 </head>
 <body>
 
-<header>JK | JIO KISHAN</header>
+<header>
+ <div class="logo">JK | JIO KISHAN</div>
+ <div class="header-icons">🌐 EN　♙</div>
+</header>
 
-<div class="wallet">
- <div class="balance" id="balance">1,000 Points</div>
- <div class="small">Demo Wallet Balance</div>
- <p>Virtual points only · No real money</p>
-</div>
+<section class="wallet">
+ <div class="balance">1,000</div>
+ <small>DEMO VIRTUAL POINTS</small>
+ <div class="wallet-actions">
+  <button class="points" onclick="alert('Demo points only. No cash withdrawal.')">Points</button>
+  <button class="history-btn" onclick="alert('Virtual points demo only.')">Get Points</button>
+ </div>
+</section>
 
 <div class="periods">
- <button class="period active" onclick="setPeriod(30,this)">30 Sec</button>
- <button class="period" onclick="setPeriod(60,this)">1 Min</button>
- <button class="period" onclick="setPeriod(180,this)">3 Min</button>
- <button class="period" onclick="setPeriod(300,this)">5 Min</button>
+ <button class="period active" onclick="setPeriod(30,this)">◷<br>30 Sec</button>
+ <button class="period" onclick="setPeriod(60,this)">◷<br>1 Min</button>
+ <button class="period" onclick="setPeriod(180,this)">◷<br>3 Min</button>
+ <button class="period" onclick="setPeriod(300,this)">◷<br>5 Min</button>
 </div>
 
-<div class="game">
- <div id="periodName">WinGo 30 Seconds</div>
+<section class="game">
+ <div id="gameName">WinGo 30 Seconds</div>
  <div class="timer" id="timer">00:30</div>
- <div>Demo Period: <span id="periodId">001</span></div>
-</div>
+ <div class="periodid">DEMO PERIOD <span id="periodId">001</span></div>
+</section>
 
-<div class="panel">
+<section class="panel">
  <h3>Select Colour</h3>
  <div class="colors">
-  <button class="green" onclick="choose('Green')">Green</button>
-  <button class="violet" onclick="choose('Violet')">Violet</button>
-  <button class="red" onclick="choose('Red')">Red</button>
+  <button class="color green" onclick="selectItem(this,'Green')">Green</button>
+  <button class="color violet" onclick="selectItem(this,'Violet')">Violet</button>
+  <button class="color red" onclick="selectItem(this,'Red')">Red</button>
  </div>
 
- <h3>Select Number</h3>
+ <h3 style="margin-top:25px">Choose Number</h3>
  <div class="numbers">
-  <button class="num" onclick="choose('0')">0</button>
-  <button class="num" onclick="choose('1')">1</button>
-  <button class="num" onclick="choose('2')">2</button>
-  <button class="num" onclick="choose('3')">3</button>
-  <button class="num" onclick="choose('4')">4</button>
-  <button class="num" onclick="choose('5')">5</button>
-  <button class="num" onclick="choose('6')">6</button>
-  <button class="num" onclick="choose('7')">7</button>
-  <button class="num" onclick="choose('8')">8</button>
-  <button class="num" onclick="choose('9')">9</button>
+  <button class="ball" onclick="selectItem(this,'0')">0</button>
+  <button class="ball" onclick="selectItem(this,'1')">1</button>
+  <button class="ball" onclick="selectItem(this,'2')">2</button>
+  <button class="ball" onclick="selectItem(this,'3')">3</button>
+  <button class="ball" onclick="selectItem(this,'4')">4</button>
+  <button class="ball" onclick="selectItem(this,'5')">5</button>
+  <button class="ball" onclick="selectItem(this,'6')">6</button>
+  <button class="ball" onclick="selectItem(this,'7')">7</button>
+  <button class="ball" onclick="selectItem(this,'8')">8</button>
+  <button class="ball" onclick="selectItem(this,'9')">9</button>
  </div>
 
  <div class="sizes">
-  <button class="big" onclick="choose('Big')">BIG</button>
-  <button class="sml" onclick="choose('Small')">SMALL</button>
+  <button class="size big" onclick="selectItem(this,'Big')">BIG</button>
+  <button class="size small" onclick="selectItem(this,'Small')">SMALL</button>
  </div>
- <p id="selection">Your selection: None</p>
+
+ <div class="selection" id="selection">
+  Your selection: None
+ </div>
+ <p class="note">Practice mode · No real-money wagering</p>
+</section>
+
+<div class="tabs">
+ <button class="tab active" onclick="showTab(this,'Game History')">Game History</button>
+ <button class="tab" onclick="showTab(this,'Chart')">Chart</button>
+ <button class="tab" onclick="showTab(this,'My History')">My History</button>
 </div>
 
-<div class="history">
- <h3>Game History</h3>
- <div id="historyRows">
-  <div class="row"><span>001</span><b>4</b><span>Small</span><span>Red</span></div>
-  <div class="row"><span>002</span><b>7</b><span>Big</span><span>Green</span></div>
-  <div class="row"><span>003</span><b>2</b><span>Small</span><span>Red</span></div>
+<section class="history">
+ <h3 id="historyTitle">Game History</h3>
+ <div class="history-head">
+  <span>Period</span><span>Number</span>
+  <span>Big Small</span><span>Colour</span>
  </div>
-</div>
+ <div id="records">
+  <div class="record"><span>001</span><b class="result-number">4</b><span>Small</span><span>🔴</span></div>
+  <div class="record"><span>002</span><b class="result-number">7</b><span>Big</span><span>🟢</span></div>
+  <div class="record"><span>003</span><b class="result-number">2</b><span>Small</span><span>🔴</span></div>
+ </div>
+</section>
 
-<nav>
- <span>⌂ Home</span>
- <span>◉ History</span>
- <span>♙ Profile</span>
-</nav>
+<footer>
+ <button onclick="window.scrollTo(0,0)">⌂<br>Home</button>
+ <button onclick="document.querySelector('.history').scrollIntoView()">◉<br>History</button>
+ <button onclick="alert('Demo profile')">♙<br>Profile</button>
+</footer>
 
 <script>
-let seconds=30;
-let remaining=30;
-let id=1;
+let duration=30,remaining=30,period=1;
 
-function setPeriod(value,button){
- seconds=value;
- remaining=value;
- document.querySelectorAll('.period').forEach(b=>b.classList.remove('active'));
+function setPeriod(seconds,button){
+ duration=seconds;
+ remaining=seconds;
+ document.querySelectorAll('.period').forEach(x=>x.classList.remove('active'));
  button.classList.add('active');
- document.getElementById('periodName').innerText='WinGo '+value+' Seconds';
+ document.getElementById('gameName').innerText='WinGo '+seconds+' Seconds';
  updateTimer();
 }
 
@@ -128,16 +238,26 @@ function updateTimer(){
  String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
-function choose(value){
+function selectItem(button,value){
+ document.querySelectorAll('.ball,.color,.size').forEach(x=>x.classList.remove('selected'));
+ button.classList.add('selected');
  document.getElementById('selection').innerText='Your selection: '+value;
+}
+
+function showTab(button,name){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('historyTitle').innerText=name;
+ document.getElementById('records').innerHTML=
+ '<div class="record"><span>Demo</span><span>—</span><span>'+name+'</span><span>—</span></div>';
 }
 
 setInterval(()=>{
  remaining--;
  if(remaining<=0){
-  remaining=seconds;
-  id++;
-  document.getElementById('periodId').innerText=String(id).padStart(3,'0');
+  remaining=duration;
+  period++;
+  document.getElementById('periodId').innerText=String(period).padStart(3,'0');
  }
  updateTimer();
 },1000);
