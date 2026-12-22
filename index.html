@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIO KISHAN</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7f7ff;
+  color: #292d3a;
+}
+
+.header {
+  background: linear-gradient(110deg,#fa555e,#ff9990);
+  padding: 30px 22px 45px;
+  color: white;
+}
+
+.logo {
+  text-align: center;
+  font-size: 29px;
+  font-weight: 900;
+  padding: 15px;
+  letter-spacing: 1px;
+}
+
+.header h2 {
+  margin-top: 25px;
+  font-size: 25px;
+}
+
+.header p {
+  margin-top: 15px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  padding: 25px 22px;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #ddd;
+}
+
+.tabs button {
+  width: 50%;
+  padding: 17px 5px;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  font-weight: bold;
+  color: #888;
+}
+
+.tabs button.active {
+  color: #f15e68;
+  border-bottom: 3px solid #f15e68;
+}
+
+label {
+  display: block;
+  margin: 25px 5px 12px;
+  font-size: 17px;
+}
+
+input {
+  width: 100%;
+  padding: 19px;
+  border: none;
+  border-radius: 15px;
+  background: white;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 2px 8px #00000008;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #888;
+}
+
+.options a {
+  color: #ed6570;
+  text-decoration: none;
+}
+
+.main-btn {
+  width: 90%;
+  display: block;
+  margin: 45px auto 20px;
+  padding: 17px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(100deg,#fa555e,#ff9990);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.register-btn {
+  width: 90%;
+  display: block;
+  margin: auto;
+  padding: 15px;
+  border: 1px solid #f16b75;
+  border-radius: 40px;
+  background: transparent;
+  color: #ed606b;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.note {
+  text-align: center;
+  margin-top: 30px;
+  color: #999;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="logo">JK | JIO KISHAN</div>
+
+  <h2 id="heading">Log in</h2>
+
+  <p>
+    Welcome to JIO KISHAN.<br>
+    Login or create your demo account.
+  </p>
+</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <button id="phoneTab" class="active"
+      onclick="changeTab('phone')">
+      Phone Number
+    </button>
+
+    <button id="emailTab"
+      onclick="changeTab('email')">
+      Email
+    </button>
+  </div>
+
+  <label id="userLabel">Phone Number</label>
+
+  <input
+    type="text"
+    id="username"
+    placeholder="Enter demo phone number"
+    autocomplete="off"
+  >
+
+  <label>Password</label>
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter demo password"
+  >
+
+  <div class="options">
+    <span>
+      <input type="checkbox" id="remember"
+      style="width:auto;">
+      Remember
+    </span>
+
+    <a href="#" onclick="forgotPassword()">
+      Forgot password?
+    </a>
+  </div>
+
+  <button class="main-btn" onclick="login()">
+    Log in
+  </button>
+
+  <button class="register-btn" onclick="register()">
+    Register
+  </button>
+
+  <div class="note">
+    JIO KISHAN · DEMO PLATFORM
+  </div>
+
+</div>
+
+<script>
+
+let currentTab = "phone";
+
+function changeTab(type) {
+  currentTab = type;
+
+  document.getElementById("phoneTab")
+    .classList.toggle("active",type==="phone");
+
+  document.getElementById("emailTab")
+    .classList.toggle("active",type==="email");
+
+  document.getElementById("userLabel").innerText =
+    type==="phone" ? "Phone Number" : "Email Address";
+
+  document.getElementById("username").placeholder =
+    type==="phone" ? "Enter demo phone number" :
+    "Enter demo email";
+}
+
+function login() {
+  alert("This is a demo login page. Real account authentication is not connected.");
+}
+
+function register() {
+  alert("Demo registration selected. Secure account service will be added separately.");
+}
+
+function forgotPassword() {
+  alert("Demo password recovery is not connected yet.");
+}
+
+</script>
+
+</body>
+</html>
