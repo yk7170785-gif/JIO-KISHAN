@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JIO KISHAN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6fc;font-family:Arial;color:#292d3a}
+header{background:linear-gradient(110deg,#fa555e,#ff9990);color:white;padding:22px;text-align:center;font-size:25px;font-weight:bold}
+.wallet{background:white;margin:18px;padding:23px;border-radius:22px;text-align:center}
+.balance{font-size:30px;font-weight:bold}
+.small{color:#888;margin:8px}
+.periods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px}
+.period{background:white;border:0;padding:15px 3px;border-radius:12px;color:#777}
+.period.active{background:#fa646d;color:white}
+.game{background:linear-gradient(110deg,#fa555e,#ff9990);margin:18px;padding:20px;border-radius:17px;color:white;text-align:center}
+.timer{font-size:34px;font-weight:bold;margin:12px}
+.panel{background:white;margin:18px;padding:16px;border-radius:17px}
+h3{font-size:18px}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.colors button{border:0;padding:15px 3px;color:white;border-radius:10px;font-size:16px}
+.green{background:#19ad68}
+.violet{background:#b65be5}
+.red{background:#f0525e}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.num{border:0;border-radius:50%;aspect-ratio:1;background:#e8f8ee;color:#15985c;font-size:24px;font-weight:bold}
+.num:nth-child(even){background:#ffe5e8;color:#e64e5c}
+.num.selected{outline:3px solid #333}
+.sizes{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.sizes button{padding:17px;border:0;color:white;font-size:18px}
+.big{background:#f5b15b;border-radius:30px 0 0 30px}
+.sml{background:#69a8e9;border-radius:0 30px 30px 0}
+.history{background:white;margin:18px;padding:15px;border-radius:15px}
+.row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee;font-size:13px}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:18px}
+nav span{font-size:14px}
+body{padding-bottom:70px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>JK | JIO KISHAN</header>
+
+<div class="wallet">
+ <div class="balance" id="balance">1,000 Points</div>
+ <div class="small">Demo Wallet Balance</div>
+ <p>Virtual points only · No real money</p>
+</div>
+
+<div class="periods">
+ <button class="period active" onclick="setPeriod(30,this)">30 Sec</button>
+ <button class="period" onclick="setPeriod(60,this)">1 Min</button>
+ <button class="period" onclick="setPeriod(180,this)">3 Min</button>
+ <button class="period" onclick="setPeriod(300,this)">5 Min</button>
+</div>
+
+<div class="game">
+ <div id="periodName">WinGo 30 Seconds</div>
+ <div class="timer" id="timer">00:30</div>
+ <div>Demo Period: <span id="periodId">001</span></div>
+</div>
+
+<div class="panel">
+ <h3>Select Colour</h3>
+ <div class="colors">
+  <button class="green" onclick="choose('Green')">Green</button>
+  <button class="violet" onclick="choose('Violet')">Violet</button>
+  <button class="red" onclick="choose('Red')">Red</button>
+ </div>
+
+ <h3>Select Number</h3>
+ <div class="numbers">
+  <button class="num" onclick="choose('0')">0</button>
+  <button class="num" onclick="choose('1')">1</button>
+  <button class="num" onclick="choose('2')">2</button>
+  <button class="num" onclick="choose('3')">3</button>
+  <button class="num" onclick="choose('4')">4</button>
+  <button class="num" onclick="choose('5')">5</button>
+  <button class="num" onclick="choose('6')">6</button>
+  <button class="num" onclick="choose('7')">7</button>
+  <button class="num" onclick="choose('8')">8</button>
+  <button class="num" onclick="choose('9')">9</button>
+ </div>
+
+ <div class="sizes">
+  <button class="big" onclick="choose('Big')">BIG</button>
+  <button class="sml" onclick="choose('Small')">SMALL</button>
+ </div>
+ <p id="selection">Your selection: None</p>
+</div>
+
+<div class="history">
+ <h3>Game History</h3>
+ <div id="historyRows">
+  <div class="row"><span>001</span><b>4</b><span>Small</span><span>Red</span></div>
+  <div class="row"><span>002</span><b>7</b><span>Big</span><span>Green</span></div>
+  <div class="row"><span>003</span><b>2</b><span>Small</span><span>Red</span></div>
+ </div>
+</div>
+
+<nav>
+ <span>⌂ Home</span>
+ <span>◉ History</span>
+ <span>♙ Profile</span>
+</nav>
+
+<script>
+let seconds=30;
+let remaining=30;
+let id=1;
+
+function setPeriod(value,button){
+ seconds=value;
+ remaining=value;
+ document.querySelectorAll('.period').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('periodName').innerText='WinGo '+value+' Seconds';
+ updateTimer();
+}
+
+function updateTimer(){
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+ document.getElementById('timer').innerText=
+ String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function choose(value){
+ document.getElementById('selection').innerText='Your selection: '+value;
+}
+
+setInterval(()=>{
+ remaining--;
+ if(remaining<=0){
+  remaining=seconds;
+  id++;
+  document.getElementById('periodId').innerText=String(id).padStart(3,'0');
+ }
+ updateTimer();
+},1000);
+</script>
+</body>
+</html>
